@@ -1,0 +1,162 @@
+[
+  {
+    "name": "raw_orders_replayed_rows",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Duplicated order rows caused by ingestion replays",
+    "failing_rows": 695,
+    "passed": false
+  },
+  {
+    "name": "raw_orders_legacy_ts_format",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Timestamps exported in the legacy dd/mm/YYYY format",
+    "failing_rows": 234,
+    "passed": false
+  },
+  {
+    "name": "raw_items_impossible_values",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Order lines with non-positive price or quantity (quarantined)",
+    "failing_rows": 176,
+    "passed": false
+  },
+  {
+    "name": "raw_reviews_multiple_versions",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Reviews edited by customers (several versions per order)",
+    "failing_rows": 594,
+    "passed": false
+  },
+  {
+    "name": "raw_customers_missing_region",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Customers without region",
+    "failing_rows": 254,
+    "passed": false
+  },
+  {
+    "name": "stg_orders_pk_unique",
+    "layer": "staging",
+    "severity": "error",
+    "description": "order_id is unique",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_orders_ts_parsed",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Every order timestamp is parsed",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_orders_fk_customer",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Every order belongs to a known customer",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_items_fk_order",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Every order line belongs to a known order",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_items_fk_product",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Every order line references a known product",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_items_positive",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Prices and quantities are strictly positive",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_discount_range",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Discounts are within [0, 90%]",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_reviews_one_per_order",
+    "layer": "staging",
+    "severity": "error",
+    "description": "One review per order",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_reviews_score_range",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Scores within 1-5",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_products_cost_known",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Every product has a cost (imputed if missing)",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_payments_one_per_order",
+    "layer": "staging",
+    "severity": "error",
+    "description": "One payment per order",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "mart_payment_matches_basket",
+    "layer": "marts",
+    "severity": "error",
+    "description": "Paid amount reconciles with basket + shipping (finance reconciliation)",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "mart_revenue_non_negative",
+    "layer": "marts",
+    "severity": "error",
+    "description": "No negative revenue",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "mart_no_future_orders",
+    "layer": "marts",
+    "severity": "error",
+    "description": "No orders in the future",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "mart_retention_bounds",
+    "layer": "marts",
+    "severity": "error",
+    "description": "Retention rates are proportions",
+    "failing_rows": 0,
+    "passed": true
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "orders": 99421,
+  "customers": 96090,
+  "gmv_brl": 15738971.0,
+  "period": "Jan 2017 \u2013 Aug 2018",
+  "late_rate": 0.0677,
+  "avg_review": 4.087,
+  "review_on_time": 4.29,
+  "review_late": 2.27,
+  "negative_share_on_time": 0.0927,
+  "negative_share_late": 0.6242,
+  "late_share_of_negative_reviews": 0.3246,
+  "repeat_customer_share": 0.0304,
+  "repurchase_180d_on_time_first": 0.0319,
+  "repurchase_180d_late_first": 0.0274,
+  "median_days_early": 12.0,
+  "median_promised_days": 23.2,
+  "median_delivery_days": 10.2,
+  "worst_month": "Mar 2018",
+  "worst_month_late_rate": 0.1896,
+  "late_cause_carrier_share": 0.7223,
+  "sp_late_rate": 0.0449,
+  "worst_states": [
+    {
+      "customer_state": "AL",
+      "late_rate": 0.2141,
+      "avg_delivery_days": 24.54
+    },
+    {
+      "customer_state": "MA",
+      "late_rate": 0.1743,
+      "avg_delivery_days": 21.57
+    },
+    {
+      "customer_state": "SE",
+      "late_rate": 0.1522,
+      "avg_delivery_days": 21.52
+    }
+  ],
+  "worst_category_by_review": {
+    "category": "office_furniture",
+    "avg_review": 3.621,
+    "late_rate": 0.0807
+  }
+}

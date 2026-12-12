@@ -1,0 +1,72 @@
+{
+  "population": "customers with a purchase in the last 180 days",
+  "horizon_days": 90,
+  "train_rows": 33914,
+  "test_rows": 12713,
+  "train_churn_rate": 0.4402,
+  "test_churn_rate": 0.4428,
+  "models": {
+    "rule_recency": {
+      "roc_auc": 0.6814,
+      "pr_auc": 0.632,
+      "brier": null,
+      "lift_top10": 1.695,
+      "precision_top10": 0.7506
+    },
+    "logistic_regression": {
+      "roc_auc": 0.7196,
+      "pr_auc": 0.6723,
+      "brier": 0.211,
+      "lift_top10": 1.784,
+      "precision_top10": 0.7899
+    },
+    "lightgbm": {
+      "roc_auc": 0.7266,
+      "pr_auc": 0.684,
+      "brier": 0.2082,
+      "lift_top10": 1.86,
+      "precision_top10": 0.8238,
+      "n_trees": 140
+    }
+  },
+  "campaign": {
+    "LightGBM": {
+      "target_share": 0.5058,
+      "customers_targeted": 6430,
+      "net_profit_eur": 88519.0,
+      "net_profit_at_model_volume_eur": 88519.0
+    },
+    "Logistic regression": {
+      "target_share": 0.5074,
+      "customers_targeted": 6450,
+      "net_profit_eur": 88297.0,
+      "net_profit_at_model_volume_eur": 88189.0
+    },
+    "Recency rule": {
+      "target_share": 0.9972,
+      "customers_targeted": 12677,
+      "net_profit_eur": 59412.0,
+      "net_profit_at_model_volume_eur": 39034.0
+    },
+    "Random targeting": {
+      "target_share": 0.9964,
+      "customers_targeted": 12667,
+      "net_profit_eur": 59363.0,
+      "net_profit_at_model_volume_eur": 30035.0
+    }
+  },
+  "campaign_assumptions": {
+    "cost_per_contact_eur": 8.0,
+    "success_rate": 0.25,
+    "gross_margin_rate": 0.2117
+  },
+  "top_drivers": [
+    "Days since last order",
+    "Acquisition channel",
+    "Last order delivered late",
+    "Usual days between orders",
+    "Number of orders",
+    "Orders, last 90 days"
+  ],
+  "scored_customers": 15088
+}

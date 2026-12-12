@@ -1,0 +1,59 @@
+{
+  "dataset": "ULB credit-card fraud \u2014 284,807 real transactions, Sept. 2013",
+  "test_transactions": 56962,
+  "test_frauds": 75,
+  "test_fraud_rate": 0.00132,
+  "test_fraud_volume_eur": 7729.0,
+  "no_screening": {
+    "flagged": 0,
+    "flag_rate": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "fraud_eur_caught": 0.0,
+    "fraud_eur_missed": 7729.0,
+    "total_cost_eur": 7729.0
+  },
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.9759,
+      "pr_auc": 0.6884,
+      "pr_auc_ci95": [
+        0.573,
+        0.792
+      ],
+      "threshold": 0.07127,
+      "decision": {
+        "flagged": 98,
+        "flag_rate": 0.0017,
+        "recall": 0.7333,
+        "precision": 0.5612,
+        "fraud_eur_caught": 4731.0,
+        "fraud_eur_missed": 2998.0,
+        "total_cost_eur": 3758.0
+      }
+    },
+    "lightgbm": {
+      "roc_auc": 0.9827,
+      "pr_auc": 0.8029,
+      "pr_auc_ci95": [
+        0.717,
+        0.883
+      ],
+      "threshold": 0.26138,
+      "decision": {
+        "flagged": 63,
+        "flag_rate": 0.0011,
+        "recall": 0.7467,
+        "precision": 0.8889,
+        "fraud_eur_caught": 5090.0,
+        "fraud_eur_missed": 2639.0,
+        "total_cost_eur": 3045.0
+      }
+    }
+  },
+  "cost_assumptions": {
+    "review_cost_eur": 6.0,
+    "friction_cost_eur": 4.0
+  },
+  "n_trees": 413
+}

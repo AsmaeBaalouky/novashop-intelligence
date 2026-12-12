@@ -1,0 +1,194 @@
+[
+  {
+    "name": "raw_reviews_multiple_per_order",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Orders reviewed several times",
+    "failing_rows": 551,
+    "passed": false
+  },
+  {
+    "name": "raw_reviews_shared_review_id",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "review_id reused across orders",
+    "failing_rows": 814,
+    "passed": false
+  },
+  {
+    "name": "raw_delivered_without_date",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "'delivered' orders without a delivery date",
+    "failing_rows": 8,
+    "passed": false
+  },
+  {
+    "name": "raw_carrier_before_purchase",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Handed to carrier BEFORE being purchased (impossible timestamps)",
+    "failing_rows": 166,
+    "passed": false
+  },
+  {
+    "name": "raw_products_no_category",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Products without category",
+    "failing_rows": 610,
+    "passed": false
+  },
+  {
+    "name": "raw_products_zero_weight",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Products with a missing or 0 g weight",
+    "failing_rows": 6,
+    "passed": false
+  },
+  {
+    "name": "raw_categories_untranslated",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Categories missing from the translation table",
+    "failing_rows": 2,
+    "passed": false
+  },
+  {
+    "name": "raw_geoloc_duplicate_points",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Extra GPS points per zip prefix (collapsed to a median)",
+    "failing_rows": 981148,
+    "passed": false
+  },
+  {
+    "name": "raw_geoloc_outside_brazil",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "GPS points outside Brazil",
+    "failing_rows": 42,
+    "passed": false
+  },
+  {
+    "name": "raw_orders_without_payment",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Orders without any payment",
+    "failing_rows": 1,
+    "passed": false
+  },
+  {
+    "name": "raw_zero_value_payments",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Payments of 0 BRL",
+    "failing_rows": 9,
+    "passed": false
+  },
+  {
+    "name": "raw_zip_lost_leading_zero",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "Zip codes that lost their leading zero (e.g. 1037 instead of 01037)",
+    "failing_rows": 25022,
+    "passed": false
+  },
+  {
+    "name": "raw_customer_id_is_per_order",
+    "layer": "raw",
+    "severity": "warn",
+    "description": "customer_id rows that are NOT distinct people (customer_id is per order)",
+    "failing_rows": 3345,
+    "passed": false
+  },
+  {
+    "name": "stg_orders_pk",
+    "layer": "staging",
+    "severity": "error",
+    "description": "order_id is unique",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_one_review_per_order",
+    "layer": "staging",
+    "severity": "error",
+    "description": "At most one review per order",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_items_fk_order",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Items -> orders",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_items_fk_product",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Items -> products",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_items_fk_seller",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Items -> sellers",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_prices_positive",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Prices > 0, freight >= 0",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_geoloc_in_brazil",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Every kept GPS point is inside Brazil",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "stg_zip_5_digits",
+    "layer": "staging",
+    "severity": "error",
+    "description": "Zip prefixes have 5 digits",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "mart_one_row_per_order",
+    "layer": "marts",
+    "severity": "error",
+    "description": "Fact table is order-grain",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "mart_payment_reconciles",
+    "layer": "marts",
+    "severity": "error",
+    "description": "Paid amount = items + freight (\u00b15 %) for at least 99 % of orders",
+    "failing_rows": 0,
+    "passed": true
+  },
+  {
+    "name": "mart_distance_plausible",
+    "layer": "marts",
+    "severity": "error",
+    "description": "Customer-seller distance within Brazil's size",
+    "failing_rows": 0,
+    "passed": true
+  }
+]

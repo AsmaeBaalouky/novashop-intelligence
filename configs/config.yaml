@@ -1,0 +1,52 @@
+# NovaShop Intelligence — central configuration
+# Every script reads this file. Change a value here, re-run `make all`.
+
+seed: 42
+
+paths:
+  raw_dir: data/raw
+  warehouse: data/warehouse/novashop.duckdb
+  models_dir: models
+  reports_dir: reports
+
+simulation:
+  start_date: "2024-01-01"
+  end_date: "2025-12-31"
+  n_customers: 25000
+  n_products: 600
+  fraud_ring_accounts: 450      # fraudulent accounts created by organised rings
+  account_takeover_rate: 0.006  # share of legit orders hijacked (ATO)
+  dirty_data: true              # inject realistic data-quality defects in raw files
+
+churn:
+  horizon_days: 90              # churn = no order within the next 90 days
+  train_snapshots: ["2024-09-30", "2024-12-31", "2025-03-31", "2025-06-30"]
+  test_snapshot: "2025-09-30"   # strict out-of-time evaluation
+  min_orders: 1
+  campaign_cost_eur: 8.0        # cost of one retention action (voucher + CRM)
+  campaign_success_rate: 0.25   # share of real churners saved by the action
+
+fraud:
+  train_end: "2025-06-30"
+  valid_end: "2025-09-30"       # threshold chosen on validation, reported on test
+  review_cost_eur: 6.0          # manual review cost of one flagged transaction
+  friction_cost_eur: 4.0        # expected margin lost on a blocked good customer
+
+# ----------------------------------------------------------------------------- REAL DATA
+real:
+  data_dir: data/real
+  warehouse: data/warehouse/olist.duckdb
+  reports_dir: reports/real
+  olist:
+    repo: https://github.com/olist/work-at-olist-data.git   # official Olist publication (MIT)
+    commit: d9e49802f3e92d09ee94ab9ccc5e457f207a8959
+    # Late-delivery model: chronological split on purchase date
+    train_end: "2017-12-31"
+    valid_end: "2018-03-31"
+    test_end: "2018-08-31"
+    analysis_cutoff: "2018-08-31"   # last month with complete data
+  creditcard:
+    url: https://raw.githubusercontent.com/nsethi31/Kaggle-Data-Credit-Card-Fraud-Detection/master/creditcard.csv
+    sha256: 33a178be65174943a07d1736acf5898f6c8e1fa80950dbbe598c17eda968ec59
+    review_cost_eur: 6.0
+    friction_cost_eur: 4.0

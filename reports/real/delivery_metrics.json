@@ -1,0 +1,61 @@
+{
+  "train_rows": 43622,
+  "valid_rows": 20534,
+  "test_rows": 32314,
+  "late_rate": {
+    "train": 0.0563,
+    "valid": 0.1283,
+    "test": 0.0447
+  },
+  "models": {
+    "rule_slack": {
+      "roc_auc": 0.7443,
+      "pr_auc": 0.1279,
+      "lift_top10": 3.35,
+      "late_captured_top10": 0.3349
+    },
+    "logistic_regression": {
+      "roc_auc": 0.7228,
+      "pr_auc": 0.1057,
+      "lift_top10": 2.71,
+      "late_captured_top10": 0.2706
+    },
+    "lightgbm": {
+      "roc_auc": 0.677,
+      "pr_auc": 0.0983,
+      "lift_top10": 2.8,
+      "late_captured_top10": 0.2803,
+      "params": {
+        "num_leaves": 7,
+        "min_child_samples": 400
+      }
+    }
+  },
+  "validation_pr_auc": {
+    "rule_slack": 0.2579,
+    "lightgbm": 0.3051
+  },
+  "business": {
+    "lightgbm": {
+      "late_rate_flagged": 0.1253,
+      "late_rate_others": 0.0358,
+      "negative_review_rate_flagged": 0.1454,
+      "negative_review_rate_others": 0.0998
+    },
+    "rule_slack": {
+      "late_rate_flagged": 0.1498,
+      "late_rate_others": 0.033,
+      "negative_review_rate_flagged": 0.1179,
+      "negative_review_rate_others": 0.1029
+    }
+  },
+  "random_pr_auc": 0.0447,
+  "top_drivers": [
+    "Route's recent delivery time",
+    "Slack: promise - route's usual time",
+    "National late rate, last 30 days",
+    "Customer state",
+    "Slack vs route's slowest 10 %",
+    "Slack vs seller's usual time"
+  ]
+}

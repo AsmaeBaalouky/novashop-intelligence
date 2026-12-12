@@ -1,0 +1,57 @@
+{
+  "test_period": "after 2025-09-30",
+  "test_transactions": 27745,
+  "test_fraud_rate": 0.0115,
+  "roc_auc": 0.9859,
+  "pr_auc": 0.8788,
+  "pr_auc_random": 0.0115,
+  "threshold": 0.02737,
+  "n_trees": 748,
+  "scenarios": {
+    "no_screening": {
+      "flagged": 0,
+      "flag_rate": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "fraud_eur_caught": 0.0,
+      "fraud_eur_missed": 176199.0,
+      "total_cost_eur": 176199.0
+    },
+    "rules_baseline": {
+      "flagged": 1931,
+      "flag_rate": 0.0696,
+      "recall": 0.5235,
+      "precision": 0.0865,
+      "fraud_eur_caught": 118754.0,
+      "fraud_eur_missed": 57445.0,
+      "total_cost_eur": 76087.0
+    },
+    "lightgbm": {
+      "flagged": 713,
+      "flag_rate": 0.0257,
+      "recall": 0.8934,
+      "precision": 0.3997,
+      "fraud_eur_caught": 166010.0,
+      "fraud_eur_missed": 10188.0,
+      "total_cost_eur": 16178.0
+    }
+  },
+  "recall_by_fraud_type": {
+    "account_takeover": 0.7829,
+    "fraud_ring": 0.9684
+  },
+  "savings_vs_no_screening_eur": 160021.0,
+  "savings_vs_rules_eur": 59909.0,
+  "cost_assumptions": {
+    "review_cost_eur": 6.0,
+    "friction_cost_eur": 4.0
+  },
+  "top_signals": [
+    "New device",
+    "Hours since previous order",
+    "Payment method",
+    "Account age",
+    "Payment attempts",
+    "Units"
+  ]
+}

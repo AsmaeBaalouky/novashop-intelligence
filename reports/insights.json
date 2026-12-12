@@ -1,0 +1,69 @@
+{
+  "period": "Jan 2024 \u2013 Dec 2025",
+  "revenue_total_eur": 25561242.0,
+  "gross_margin_rate": 0.2117,
+  "paid_orders": 104482,
+  "customers": 22354,
+  "revenue_2024_eur": 7248418.0,
+  "revenue_2025_eur": 18312824.0,
+  "yoy_growth": 1.5265,
+  "q4_share_2025": 0.3304,
+  "fraud_loss_eur": 758401.0,
+  "retention_m1": 0.3924,
+  "retention_m6": 0.2666,
+  "retention_m12": 0.1972,
+  "repurchase_90d_on_time_first": 0.7099,
+  "repurchase_90d_late_first": 0.5164,
+  "late_rate_peak": 0.157,
+  "late_rate_rest": 0.0939,
+  "best_channel": "referral",
+  "best_channel_margin_180d": 299.29,
+  "worst_channel": "paid_social",
+  "worst_channel_margin_180d": 108.89,
+  "rfm": [
+    {
+      "segment": "Champions",
+      "customers": 4434,
+      "revenue": 10973058.0,
+      "recency": 17.0
+    },
+    {
+      "segment": "At risk",
+      "customers": 4286,
+      "revenue": 5886291.0,
+      "recency": 304.0
+    },
+    {
+      "segment": "Loyal",
+      "customers": 4521,
+      "revenue": 5882355.0,
+      "recency": 61.0
+    },
+    {
+      "segment": "Promising",
+      "customers": 2737,
+      "revenue": 880447.0,
+      "recency": 21.0
+    },
+    {
+      "segment": "Hibernating",
+      "customers": 2643,
+      "revenue": 782262.0,
+      "recency": 490.0
+    },
+    {
+      "segment": "About to sleep",
+      "customers": 2013,
+      "revenue": 639899.0,
+      "recency": 213.0
+    },
+    {
+      "segment": "Need attention",
+      "customers": 1720,
+      "revenue": 516929.0,
+      "recency": 89.0
+    }
+  ],
+  "top_segments_revenue_share": 0.6594,
+  "top_segments_customer_share": 0.4006
+}
